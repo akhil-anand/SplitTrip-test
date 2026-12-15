@@ -1,3 +1,22 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+@theme inline {
+  --color-primary: var(--blue);
+  --color-primary-foreground: white;
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-ring: #3478d5;
+  --color-secondary: var(--sky);
+  --color-secondary-foreground: var(--ink);
+  --color-accent-foreground: var(--blue);
+  --color-border: var(--line);
+  --color-accent: #eaf3ff;
+  --color-destructive: #9f3226;
+}
+
 :root {
   color-scheme: light;
   --ink: #142d4e;
@@ -19,7 +38,7 @@ body {
   font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
 }
 
-button,
+button:not([data-slot="button"]),
 input,
 select,
 textarea {
@@ -27,6 +46,7 @@ textarea {
 }
 
 button {
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -230,36 +250,6 @@ main {
 .tone-3 {
   color: #285576;
   background: #e0eef6;
-}
-
-.primary,
-.secondary,
-.danger {
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-weight: 700;
-  min-height: 44px;
-}
-
-.primary {
-  background: var(--blue);
-  color: white;
-  border: 1px solid var(--blue);
-  white-space: nowrap;
-}
-
-.primary:hover {
-  background: #2366bd;
-}
-
-.secondary {
-  background: white;
-  color: var(--blue);
-  border: 1px solid #b9cce4;
-}
-
-.secondary:hover {
-  background: #eaf3ff;
 }
 
 .metrics {
@@ -505,12 +495,6 @@ thead {
   color: var(--muted);
 }
 
-.welcome-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 dialog {
   width: min(540px, calc(100% - 30px));
   max-height: calc(100dvh - 30px);
@@ -558,10 +542,6 @@ form label {
   gap: 5px;
   font-size: .9rem;
   font-weight: 650;
-}
-
-form .primary {
-  justify-self: start;
 }
 
 input:not([type="radio"], [type="checkbox"]),
@@ -647,12 +627,6 @@ label.share-row {
   border-bottom: 1px solid var(--line);
 }
 
-.danger {
-  color: #9f3226;
-  border: 1px solid #edc9c5;
-  background: #fff5f4;
-  margin-top: 16px;
-}
 
 @media (max-width: 1050px) {
   .content-grid {

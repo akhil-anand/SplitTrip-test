@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 import { categories, currencies, money, parseCents, summarize } from "@/lib/split";
 import type { Expense, Trip } from "@/lib/split";
 
@@ -39,7 +41,7 @@ function TripForm({ save, busy, error }: { save: Save; busy: boolean; error: str
     <label>Currency<select name="currency">{currencies.map(currency => <option key={currency}>{currency}</option>)}</select></label>
     <label>Members<textarea name="members" required rows={4} placeholder={"Alex\nJordan\nSam"} /><small>Enter one name per line, with at least two members.</small></label>
     {error && <p role="alert" className="error">{error}</p>}
-    <button className="primary" disabled={busy}>{busy ? "Creating…" : "Create trip"}</button>
+    <Button type="submit" className="justify-self-start" disabled={busy}>{busy ? "Creating…" : "Create trip"}</Button>
   </form>;
 }
 
@@ -85,7 +87,7 @@ function ExpenseForm({ trip, save, busy, error }: { trip: Trip; save: Save; busy
       {mode === "custom" && <small>Allocated {money(allocated, trip.currency)}. Shares must add up to the total.</small>}
     </fieldset>
     {error && <p role="alert" className="error">{error}</p>}
-    <button className="primary" disabled={busy}>{busy ? "Saving…" : "Save expense"}</button>
+    <Button type="submit" className="justify-self-start" disabled={busy}>{busy ? "Saving…" : "Save expense"}</Button>
   </form>;
 }
 
@@ -165,7 +167,7 @@ export default function Dashboard() {
             <div className="trip-meta"><span className="avatar-stack">{members.slice(0, 4).map((member, i) => <Avatar key={member.id} name={member.name} index={i} />)}</span>
               <span>{members.length} travelers</span><span aria-hidden="true">·</span><span>{trip.currency}</span></div>
           </div>
-          <button className="primary" onClick={() => open("expense")}>＋ Add expense</button>
+          <Button onClick={() => open("expense")}><Plus aria-hidden="true" /> Add expense</Button>
         </header>
         <section className="metrics" aria-label="Trip totals">
           <div className="metric highlighted"><span>Total spending</span><strong>{format(summary.total)}</strong><small>Across all expenses</small></div>
@@ -204,8 +206,8 @@ export default function Dashboard() {
       </> : <section className="welcome">
         <div className="brand-mark" aria-hidden="true" /><h1>Start a trip</h1>
         <p>Log shared expenses, split costs your way, and see who owes whom.</p>
-        <div className="welcome-actions"><button className="primary" onClick={() => open("trip")}>＋ Create a trip</button>
-          <button className="secondary" disabled={busy} onClick={() => void save({ action: "demo" })}>{busy ? "Creating…" : "Try a sample trip"}</button></div>
+        <div className="flex flex-wrap gap-2.5"><Button onClick={() => open("trip")}><Plus aria-hidden="true" /> Create a trip</Button>
+          <Button variant="outline" disabled={busy} onClick={() => void save({ action: "demo" })}>{busy ? "Creating…" : "Try a sample trip"}</Button></div>
         {!modal && error && <p role="alert" className="error">{error}</p>}
       </section>}
     </main>
@@ -216,9 +218,9 @@ export default function Dashboard() {
       <h3>Expense shares</h3>
       {detail.shares.filter(share => share.cents > 0).map(share => <div className="detail-row" key={share.memberId}><span>{name(share.memberId)}</span><strong>{format(share.cents)}</strong></div>)}
       {error && <p role="alert" className="error">{error}</p>}
-      <button className="danger" disabled={busy} onClick={() => {
+      <Button variant="destructive" className="mt-4" disabled={busy} onClick={() => {
         if (window.confirm(`Delete "${detail.description}"?`)) void save({ action: "deleteExpense", tripId: trip.id, expenseId: detail.id });
-      }}>{busy ? "Deleting…" : "Delete expense"}</button>
+      }}>{busy ? "Deleting…" : "Delete expense"}</Button>
     </Modal>}
   </div>;
 }
