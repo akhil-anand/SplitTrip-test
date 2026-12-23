@@ -1,6 +1,16 @@
 # SplitTrip
 
-SplitTrip tracks group travel expenses and calculates who should pay whom.
+Split travel costs and see who owes whom.
+
+[![GitHub stars](https://img.shields.io/github/stars/akhil-anand/SplitTrip-test?style=flat&color=087e75)](https://github.com/akhil-anand/SplitTrip-test/stargazers) [![GitHub forks](https://img.shields.io/github/forks/akhil-anand/SplitTrip-test?style=flat&color=3857a6)](https://github.com/akhil-anand/SplitTrip-test/forks)
+
+**[Open the live demo](https://akhil-anand.github.io/SplitTrip-test/)** · [Akhil’s project collection](https://github.com/akhil-anand/akhil-anand)
+
+[![Lisbon trip expenses and suggested repayments](docs/preview.jpg)](https://akhil-anand.github.io/SplitTrip-test/)
+
+Add a dinner to the Lisbon trip. Select just the people who ate, then compare **Show shares** with the updated settlement list. The hosted sample keeps changes in your browser.
+
+**Built with** TypeScript · Next.js · React · SQLite locally
 
 ## Run locally
 
